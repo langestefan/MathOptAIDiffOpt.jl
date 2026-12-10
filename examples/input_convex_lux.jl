@@ -291,10 +291,11 @@ x_data = ξ_data ./ 2
 # The package handles `Lux.Chain`s of `Dense` and `Scale` layers on its own. For
 # our custom network we add four short methods. `parameterize` replaces the
 # weights with JuMP parameters, and `weight_parameters` lists them in a fixed
-# order:
+# order. `MathOptAIDiffOpt.parameterize(model, A)` turns one array into
+# parameters:
 
 function MathOptAIDiffOpt.parameterize(model::JuMP.AbstractModel, nn::InputConvexPredictor)
-    parameters(A) = map(a -> @variable(model, set = Parameter(Float64(a))), A)
+    parameters(A) = MathOptAIDiffOpt.parameterize(model, A)
     return InputConvexPredictor(parameters.(nn.D), parameters.(nn.W), parameters.(nn.b), nn.σ)
 end
 
@@ -337,7 +338,8 @@ y, params = MathOptAIDiffOpt.add_trainable_predictor(model, (layer, ps, st), [x]
 # For each sample, `solve_and_gradient` copies the current weights into the
 # model, solves it, and returns the decision together with the gradient of the
 # loss with respect to every weight array. We pass it the derivative of the
-# loss with respect to the decision:
+# loss with respect to the decision. When we only need the decision,
+# `solve_decisions!` skips the differentiation:
 
 function decision_and_gradient(ps, ξi, xi)
     set_parameter_value(ξ, ξi)
@@ -347,11 +349,14 @@ function decision_and_gradient(ps, ξi, xi)
     end
 end
 
+function decision(ps, ξi)
+    set_parameter_value(ξ, ξi)
+    arrays = MathOptAIDiffOpt.weight_arrays(layer, ps)
+    return only(MathOptAIDiffOpt.solve_decisions!(model, params, arrays, [x]))
+end
+
 function decision_loss(ps)
-    losses = map(zip(ξ_data, x_data)) do (ξi, xi)
-        x_star, _ = decision_and_gradient(ps, ξi, xi)
-        return (only(x_star) - xi)^2
-    end
+    losses = map((ξi, xi) -> (decision(ps, ξi) - xi)^2, ξ_data, x_data)
     return sum(losses) / length(losses)
 end
 
@@ -383,7 +388,7 @@ plt
 # The learned decisions follow the true decision rule $x^\star = \xi / 2$:
 
 ξ_grid = -3:0.1:3
-x_learned = map(ξi -> only(first(decision_and_gradient(ps, ξi, 0.0))), ξ_grid)
+x_learned = map(ξi -> decision(ps, ξi), ξ_grid)
 plt = Plots.plot(ξ_grid, x_learned; xlabel = "ξ", ylabel = "x*", label = "Learned")
 Plots.plot!(plt, ξ_grid, ξ_grid ./ 2; label = "Target", linestyle = :dash)
 Plots.scatter!(plt, ξ_data, x_data; label = "Observed")

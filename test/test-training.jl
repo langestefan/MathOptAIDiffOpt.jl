@@ -22,7 +22,8 @@ end
 
 function mean_loss(ps)
     losses = map(samples) do ξv
-        zs, _ = sample_gradient(ps, ξv)
+        set_parameter_value(ξ, ξv)
+        zs = solve_decisions!(model, params, weight_arrays(chain, ps), [z])
         return (zs[1] - 0.5ξv)^2
     end
     return sum(losses) / length(losses)

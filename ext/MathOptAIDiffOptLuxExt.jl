@@ -37,17 +37,11 @@ function MathOptAIDiffOpt.restructure_gradient(
             ),
         )
     end
-    layers = Any[]
-    i = 1
-    for (layer, p) in zip(chain.layers, ps)
-        if _has_weights(layer, p)
-            push!(layers, (weight = _like(p.weight, grads[i]), bias = _like(p.bias, grads[i + 1])))
-            i += 2
-        else
-            push!(layers, NamedTuple())
-        end
+    it = Iterators.Stateful(grads)
+    return map(chain.layers, ps) do layer, p
+        _has_weights(layer, p) || return NamedTuple()
+        return (weight = _like(p.weight, popfirst!(it)), bias = _like(p.bias, popfirst!(it)))
     end
-    return NamedTuple{keys(ps)}(Tuple(layers))
 end
 
 function _like(target::AbstractArray, x::AbstractArray)

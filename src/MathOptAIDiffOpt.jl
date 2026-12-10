@@ -6,7 +6,8 @@ model end to end, with gradients of a loss on the optimal decisions taken by Dif
 reverse mode.
 
 The core works on MathOptAI predictors and on a flat list of weight arrays in pipeline
-order (`[A₁, b₁, A₂, b₂, ...]` for `Affine` layers, `[scale, bias]` for `Scale` layers).
+order (`[A₁, b₁, A₂, b₂, ...]` for `Affine` layers, `[scale, bias]` for `Scale` layers,
+`[weight, bias]` for `Conv2d` layers).
 Package extensions translate between this list and a machine learning framework.
 """
 module MathOptAIDiffOpt
@@ -21,6 +22,7 @@ export parameterize,
     add_trainable_predictor,
     sync!,
     weight_gradient,
+    solve_decisions!,
     solve_and_gradient,
     weight_arrays,
     restructure_gradient

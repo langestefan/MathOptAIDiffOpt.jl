@@ -36,3 +36,11 @@ end
     bad_ps, _ = Lux.setup(Random.Xoshiro(1), bad)
     @test_throws ArgumentError weight_arrays(bad, bad_ps)
 end
+
+@testset "restructure_gradient keeps layer names" begin
+    named = Lux.Chain(; enc = Lux.Dense(2 => 3, Lux.tanh), dec = Lux.Dense(3 => 1))
+    named_ps, _ = Lux.setup(Random.Xoshiro(1), named)
+    grads = restructure_gradient(named, named_ps, weight_arrays(named, named_ps))
+    @test keys(grads) == (:enc, :dec)
+    @test grads == named_ps
+end
