@@ -1,0 +1,13 @@
+# Changes here will be overwritten by Copier
+AddPrecommitUpdateCI: false
+Authors: Stefan de Lange <langestefan@msn.com>
+JuliaMinVersion: '1.10'
+License: MIT
+LicenseCopyrightHolders: Stefan de Lange
+PackageName: MathOptAIDiffOpt
+PackageOwner: langestefan
+PackageUUID: e5738901-ed3b-510d-9603-1ce7abf81c36
+StrategyConfirmIncluded: false
+StrategyLevel: 3
+StrategyReviewExcluded: false
+_src_path: /home/sdelange/.julia/packages/BestieTemplate/MPEqY
