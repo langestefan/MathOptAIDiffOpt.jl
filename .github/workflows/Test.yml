@@ -5,6 +5,7 @@ on:
     branches:
       - main
     tags: ["*"]
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -24,13 +25,11 @@ jobs:
         version:
           - "lts"
           - "1"
+          # - "pre" # currently JET.jl is not supported by 1.13
         os:
           - ubuntu-latest
-          - macOS-latest
-          
           - windows-latest
-          
+          - macOS-latest
         arch:
-          # "default" means the architecture of the runner executing the job
-          - default
+          - "default"
         allow_failure: [false]

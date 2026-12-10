@@ -1,13 +1,11 @@
+# slow DOI redirect sites regularly exceed the 20 s default and flake CI
+timeout = 60
+max_retries = 4
+
 exclude = [
   "@ref",
-  "@[Cc]ite.*",
+  "@cite",
   "^https://github.com/.*/releases/tag/v.*$",
   "^https://doi.org/FIXME$",
-  "^https://langestefan.github.io/MathOptAIDiffOpt.jl/stable/?$",
-  "^https://blog.esciencecenter.nl", # due to a certificate error (cf. #556)
-  "zenodo.org/badge/DOI/FIXME$"
-]
-
-exclude_path = [
-  "docs/build"
+  "zenodo.org/badge/DOI/FIXME$",
 ]

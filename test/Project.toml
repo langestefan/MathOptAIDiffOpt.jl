@@ -1,9 +1,12 @@
 [deps]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 MathOptAIDiffOpt = "e5738901-ed3b-510d-9603-1ce7abf81c36"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
-TestItems = "1c621080-faea-4a02-84b6-bbd5e436b8fe"
-TestItemRunner = "f8b46487-2199-4994-9208-9a1283c18c0a"
-TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
 [sources]
 MathOptAIDiffOpt = {path = ".."}
+
+[compat]
+Aqua = "0.8"
+JET = "0.9, 0.10, 0.11, 0.12"

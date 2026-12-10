@@ -1,10 +1,14 @@
 name = "MathOptAIDiffOpt"
 uuid = "e5738901-ed3b-510d-9603-1ce7abf81c36"
-authors = ["Stefan de Lange <langestefan@msn.com>"]
 version = "0.1.0"
+authors = ["Stefan de Lange"]
 
 [workspace]
-projects = ["test", "docs"]
+projects = ["test"]
+
+[deps]
+DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
 
 [compat]
+DocStringExtensions = "0.8, 0.9, 0.10"
 julia = "1.10"

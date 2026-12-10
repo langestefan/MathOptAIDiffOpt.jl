@@ -1,8 +1,11 @@
 module MathOptAIDiffOpt
 
+using DocStringExtensions: TYPEDSIGNATURES
+
 """
-    hi = hello_world()
-A simple function to return "Hello, World!"
+$(TYPEDSIGNATURES)
+
+Return the string `"Hello, World!"`.
 """
 function hello_world()
     return "Hello, World!"

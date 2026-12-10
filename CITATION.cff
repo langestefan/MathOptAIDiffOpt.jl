@@ -1,4 +1,3 @@
-# Go to https://citation-file-format.github.io/cff-initializer-javascript/#/ to finish this
 cff-version: 1.2.0
 title: MathOptAIDiffOpt.jl
 message: >-
@@ -6,5 +5,10 @@ message: >-
   metadata from this file.
 type: software
 authors:
-  - given-names: Stefan de Lange
-    email: langestefan@msn.com
+  - given-names: Stefan
+    family-names: de Lange
+repository-code: https://github.com/langestefan/MathOptAIDiffOpt.jl
+license: MIT
+version: 0.1.0
+keywords:
+  - julia

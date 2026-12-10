@@ -1,6 +1,8 @@
 *.jl.*.cov
 *.jl.cov
 *.jl.mem
+**/*.json
+**/*.tmp
 *.rej
 .DS_Store
 .benchmarkci
@@ -10,3 +12,10 @@ coverage
 docs/build/
 env
 node_modules
+.vscode/settings.json
+**.old
+play/Project.toml
+**/.CondaPkg/
+*.mem
+**/Manifest-*.toml
+archive/
