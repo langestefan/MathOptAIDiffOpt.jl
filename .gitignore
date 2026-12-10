@@ -19,3 +19,4 @@ play/Project.toml
 *.mem
 **/Manifest-*.toml
 archive/
+examples/output/

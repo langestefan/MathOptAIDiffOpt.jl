@@ -4,11 +4,24 @@ version = "0.1.0"
 authors = ["Stefan de Lange"]
 
 [workspace]
-projects = ["test"]
+projects = ["test", "examples"]
 
 [deps]
+DiffOpt = "930fe3bc-9c6b-11ea-2d94-6184641e85e7"
 DocStringExtensions = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
+JuMP = "4076af6c-e467-56ae-b986-b466b2749572"
+MathOptAI = "e52c2cb8-508e-4e12-9dd2-9c4755b60e73"
+
+[weakdeps]
+Lux = "b2108857-7c20-44ae-9111-449ecde12c47"
+
+[extensions]
+MathOptAIDiffOptLuxExt = "Lux"
 
 [compat]
+DiffOpt = "=0.6.2"
 DocStringExtensions = "0.8, 0.9, 0.10"
+JuMP = "1.32"
+Lux = "1"
+MathOptAI = "1"
 julia = "1.10"
