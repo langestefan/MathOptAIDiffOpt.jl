@@ -18,7 +18,7 @@ MathOptAIDiffOpt = {path = ".."}
 Aqua = "0.8"
 DiffOpt = "=0.6.2"
 Ipopt = "1"
-JET = "0.9, 0.10, 0.11, 0.12"
+JET = "0.9, 0.10, 0.11, 0.12, 0.13"
 JuMP = "1.32"
 Lux = "1"
 MathOptAI = "1"
