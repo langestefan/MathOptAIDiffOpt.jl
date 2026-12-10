@@ -2,25 +2,16 @@
 $(TYPEDSIGNATURES)
 
 Set the parameters in `params` to the values in `arrays`, a flat list with the same order
-and shapes (see [`weight_parameters`](@ref)). Values are converted to the model's value
-type.
+and shapes (see [`weight_parameters`](@ref)).
 """
 function sync!(params::AbstractVector, arrays::AbstractVector)
-    if length(params) != length(arrays)
-        throw(
-            DimensionMismatch(
-                "expected $(length(params)) weight arrays, got $(length(arrays))",
-            ),
-        )
-    end
+    length(params) == length(arrays) || throw(
+        DimensionMismatch("expected $(length(params)) weight arrays, got $(length(arrays))"),
+    )
     for (i, (p, a)) in enumerate(zip(params, arrays))
-        if size(p) != size(a)
-            throw(
-                DimensionMismatch(
-                    "weight array $i has size $(size(a)), expected $(size(p))",
-                ),
-            )
-        end
+        size(p) == size(a) || throw(
+            DimensionMismatch("weight array $i has size $(size(a)), expected $(size(p))"),
+        )
         JuMP.set_parameter_value.(p, a)
     end
     return params
@@ -45,11 +36,11 @@ or `nothing` if the solve did not find a feasible solution.
 Used when only the decisions are needed; [`solve_and_gradient`](@ref) also differentiates.
 """
 function solve_decisions!(
-    model::JuMP.Model,
-    params::AbstractVector,
-    arrays::AbstractVector,
-    decisions::AbstractVector{JuMP.VariableRef},
-)
+        model::JuMP.Model,
+        params::AbstractVector,
+        arrays::AbstractVector,
+        decisions::AbstractVector{JuMP.VariableRef},
+    )
     sync!(params, arrays)
     JuMP.optimize!(model)
     if !JuMP.is_solved_and_feasible(model)
@@ -78,15 +69,15 @@ end
 ```
 """
 function solve_and_gradient(
-    dloss,
-    model::JuMP.Model,
-    params::AbstractVector,
-    arrays::AbstractVector,
-    decisions::AbstractVector{JuMP.VariableRef},
-)
+        dloss,
+        model::JuMP.Model,
+        params::AbstractVector,
+        arrays::AbstractVector,
+        decisions::AbstractVector{JuMP.VariableRef},
+    )
     z = solve_decisions!(model, params, arrays, decisions)
     z === nothing && return nothing
-    # `optimize!` does not clear sensitivities set before an earlier reverse pass
+
     DiffOpt.empty_input_sensitivities!(model)
     DiffOpt.set_reverse_variable.(model, decisions, dloss(z))
     DiffOpt.reverse_differentiate!(model)
