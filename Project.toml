@@ -19,7 +19,7 @@ Lux = "b2108857-7c20-44ae-9111-449ecde12c47"
 MathOptAIDiffOptLuxExt = "Lux"
 
 [compat]
-DiffOpt = "=0.6.2"
+DiffOpt = "=0.6.2, 0.6"
 DocStringExtensions = "0.8, 0.9, 0.10"
 JuMP = "1.32"
 Lux = "1"
